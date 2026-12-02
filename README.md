@@ -44,7 +44,7 @@ GET /api/fcclub/club
 Kulüp: Lavuks FK / 1546086. Yalnızca mevcut dokuz oyuncu için istek kabul edilir.
 FCClub verisi sunucudan alınır; API anahtarı gerekmez. Yanıtlar beş dakika önbelleğe alınır.
 Arka planda zamanlanmış veri toplama veya kalıcı maç arşivleme kurulmuş değildir.
-EA verileri dosyadaki anlık görüntüdür; otomatik yenilenmez. FCClub, EA’dan ayrı kapsamda gösterilir.
+EA kulüp toplamları, oyuncular ve lig/playoff/dostluk maçları `/api/ea` üzerinden sayfa açıldığında ve açıkken beş dakikada bir yenilenir. Sunucu başarılı yanıtları iki dakika önbellekte tutar. Hata durumunda kayıtlı veri korunur ve durum ekranda belirtilir. EA’nın son maçları, kayıtlı maçlarla matchId üzerinden tekrarsız birleştirilir. Bu birleşim kalıcı veritabanı arşivi değildir. Teknik direktör raporları ve oyun planları editoryal içeriktir; otomatik yeniden yazılmaz. FCClub ayrı kapsamda gösterilir.
 
 ## İstatistik kuralları
 

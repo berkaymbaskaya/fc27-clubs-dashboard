@@ -41,7 +41,7 @@ GET /api/fcclub/matches?player=ElectKnightFghtr
 GET /api/fcclub/club
 ```
 
-Kulüp: Lavuks FK / 1546086. Yalnızca mevcut dokuz oyuncu için istek kabul edilir.
+Kulüp: Lavuks FK / 1546086. Yalnızca aktif kadrodaki yedi oyuncu için FCClub isteği kabul edilir. `public/data.json` içindeki `inactivePlayers` listesi, EA yenilemelerinin ayrılan oyuncuları kadroya geri eklemesini engeller. Geçmiş maç kayıtları korunur.
 FCClub verisi sunucudan alınır; API anahtarı gerekmez. Yanıtlar beş dakika önbelleğe alınır.
 Arka planda zamanlanmış veri toplama veya kalıcı maç arşivleme kurulmuş değildir.
 EA kulüp toplamları, oyuncular ve lig/playoff/dostluk maçları `/api/ea` üzerinden sayfa açıldığında ve açıkken beş dakikada bir yenilenir. Sunucu başarılı yanıtları iki dakika önbellekte tutar. Hata durumunda kayıtlı veri korunur ve durum ekranda belirtilir. EA’nın son maçları, kayıtlı maçlarla matchId üzerinden tekrarsız birleştirilir. Bu birleşim kalıcı veritabanı arşivi değildir. Teknik direktör raporları ve oyun planları editoryal içeriktir; otomatik yeniden yazılmaz. FCClub ayrı kapsamda gösterilir.

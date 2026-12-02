@@ -75,3 +75,5 @@ EA anlık görüntüsünde lig/playoff yanında 3 dostluk maçı bulunur. Dostlu
 ## Taktik tahtası
 
 `public/tactics-board.js` beş formasyon, sürükle-bırak takas, serbest koordinat yerleşimi ve klavye/dokunmatik için mevki-oyuncu seçicileri sağlar. En fazla 20 isimli tahta localStorage ile yalnızca mevcut tarayıcıda saklanır. Kaydedilen planlar yüklenirken aktif kadroya göre doğrulanır; ayrılan oyuncular AI olur. Cihazlar arası veya ortak takım kaydı değildir.
+
+Yedi aktif oyuncunun teknik direktör raporları da 2 Aralık 2026 tarihinde yeniden yazıldı. Her rapor kendi FCClub süreli maç örneklemi, son beş puanı ve tarihini taşır; EA bölgesel olay sayımları ayrı kapsam olarak açıklanır. Yeni oyuncular için küçük örneklem sınırı korunur.

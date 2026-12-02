@@ -41,7 +41,7 @@ GET /api/fcclub/matches?player=ElectKnightFghtr
 GET /api/fcclub/club
 ```
 
-Kulüp: Lavuks FK / 1546086. Yalnızca aktif kadrodaki yedi oyuncu için FCClub isteği kabul edilir. `public/data.json` içindeki `inactivePlayers` listesi, EA yenilemelerinin ayrılan oyuncuları kadroya geri eklemesini engeller. Geçmiş maç kayıtları korunur.
+Kulüp: Lavuks FK / 1546086. Aktif kadro altı kişiden oluşur; ElectKnightFghtr (PSN) ve huscance (PC) aynı kişidir. İki hesap için API erişimi sürer, oyuncu seçicilerinde tek kişi görünür. `public/data.json` içindeki `inactivePlayers` listesi, EA yenilemelerinin ayrılan oyuncuları kadroya geri eklemesini engeller. Geçmiş maç kayıtları korunur.
 FCClub verisi sunucudan alınır; API anahtarı gerekmez. Yanıtlar beş dakika önbelleğe alınır.
 Arka planda zamanlanmış veri toplama veya kalıcı maç arşivleme kurulmuş değildir.
 EA kulüp toplamları, oyuncular ve lig/playoff/dostluk maçları `/api/ea` üzerinden sayfa açıldığında ve açıkken beş dakikada bir yenilenir. Sunucu başarılı yanıtları iki dakika önbellekte tutar. Hata durumunda kayıtlı veri korunur ve durum ekranda belirtilir. EA’nın son maçları, kayıtlı maçlarla matchId üzerinden tekrarsız birleştirilir. Bu birleşim kalıcı veritabanı arşivi değildir. Teknik direktör raporları ve oyun planları editoryal içeriktir; otomatik yeniden yazılmaz. FCClub ayrı kapsamda gösterilir.
@@ -77,3 +77,9 @@ EA anlık görüntüsünde lig/playoff yanında 3 dostluk maçı bulunur. Dostlu
 `public/tactics-board.js` beş formasyon, sürükle-bırak takas, serbest koordinat yerleşimi ve klavye/dokunmatik için mevki-oyuncu seçicileri sağlar. En fazla 20 isimli tahta localStorage ile yalnızca mevcut tarayıcıda saklanır. Kaydedilen planlar yüklenirken aktif kadroya göre doğrulanır; ayrılan oyuncular AI olur. Cihazlar arası veya ortak takım kaydı değildir.
 
 Yedi aktif oyuncunun teknik direktör raporları da 2 Aralık 2026 tarihinde yeniden yazıldı. Her rapor kendi FCClub süreli maç örneklemi, son beş puanı ve tarihini taşır; EA bölgesel olay sayımları ayrı kapsam olarak açıklanır. Yeni oyuncular için küçük örneklem sınırı korunur.
+
+## Kişi ve hesap ayrımı
+
+`playerAliases` ve `playerAccounts` aynı kişinin PSN/PC hesaplarını tanımlar. Genel EA hesap toplamları körlemesine toplanmaz; Elect kartında ayrı hesap tablosu gösterilir. FCClub maç arşivi matchId ile birleştirilir, aynı maçta iki hesap varsa daha uzun süreli kayıt seçilir. Kadro, gelişmiş olay örneklemi, rapor ve tahta aynı kişiyi iki kez saymaz. Eski tahta kayıtlarındaki huscance adı ElectKnightFghtr kimliğine çevrilir; tekrar eden ikinci yer AI olur.
+
+Basın & Magazin ana başlığın hemen altındadır. Yerel `public/assets/news/{training,meal,pitch}.webp` dosyaları, imagegen ile üretilmiş kurgusal antrenman, takım yemeği ve saha bakımı görselleridir. Tahtada serbest taşıma varsayılan açık; mevki etiketi ve X/Y koordinatları ayrıca düzenlenip kaydedilir.

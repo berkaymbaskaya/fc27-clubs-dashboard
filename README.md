@@ -71,3 +71,7 @@ EA anlık görüntüsünde lig/playoff yanında 3 dostluk maçı bulunur. Dostlu
 ## Güncel arayüz ve taktikler
 
 2 Aralık 2026 tarihli aktif kadro ve FCClub son maç örneklemiyle beş teknik direktör planı yenilendi. ElectKnightFghtr için orta saha/kaleci seçimi bulunur; Burak kanat alternatifidir. Planların veri özeti arayüzden açılır. Lacivert, buz mavisi ve mercan tema kullanılır. Basın bölümü açıkça kurgusal olarak etiketlenmiş beş haberden oluşan, klavyeyle de kullanılabilen manuel slider içerir. Oyuncu kartlarında bölgesel top kaybı/kazanımı, kapsamı belirtilmiş maç başı ortalamalar ve açılır pas, hücum, savunma, disiplin ayrıntıları bulunur.
+
+## Taktik tahtası
+
+`public/tactics-board.js` beş formasyon, sürükle-bırak takas, serbest koordinat yerleşimi ve klavye/dokunmatik için mevki-oyuncu seçicileri sağlar. En fazla 20 isimli tahta localStorage ile yalnızca mevcut tarayıcıda saklanır. Kaydedilen planlar yüklenirken aktif kadroya göre doğrulanır; ayrılan oyuncular AI olur. Cihazlar arası veya ortak takım kaydı değildir.

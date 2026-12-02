@@ -67,3 +67,7 @@ Mevcut yayındaki sitenin project_id kimliği dışa aktarılan `.openai/hosting
 ## Dostluk maçları
 
 EA anlık görüntüsünde lig/playoff yanında 3 dostluk maçı bulunur. Dostluklar ayrı filtrelenir ve oyuncu kartlarında ayrı gösterilir. Bu maçlarda gelişmiş olay verileri boş olduğu için bu alanlar sıfır olarak yorumlanmaz.
+
+## Güncel arayüz ve taktikler
+
+2 Aralık 2026 tarihli aktif kadro ve FCClub son maç örneklemiyle beş teknik direktör planı yenilendi. ElectKnightFghtr için orta saha/kaleci seçimi bulunur; Burak kanat alternatifidir. Planların veri özeti arayüzden açılır. Lacivert, buz mavisi ve mercan tema kullanılır. Basın bölümü açıkça kurgusal olarak etiketlenmiş beş haberden oluşan, klavyeyle de kullanılabilen manuel slider içerir. Oyuncu kartlarında bölgesel top kaybı/kazanımı, kapsamı belirtilmiş maç başı ortalamalar ve açılır pas, hücum, savunma, disiplin ayrıntıları bulunur.

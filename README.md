@@ -43,6 +43,7 @@ GET /api/fcclub/club
 
 Kulüp: Lavuks FK / 1546086. Aktif kadro altı kişiden oluşur; ElectKnightFghtr (PSN) ve huscance (PC) aynı kişidir. İki hesap için API erişimi sürer, oyuncu seçicilerinde tek kişi görünür. `public/data.json` içindeki `inactivePlayers` listesi, EA yenilemelerinin ayrılan oyuncuları kadroya geri eklemesini engeller. Geçmiş maç kayıtları korunur.
 FCClub verisi sunucudan alınır; API anahtarı gerekmez. Yanıtlar beş dakika önbelleğe alınır.
+FCClub.gg, EA’dan yeni maçları yalnızca istendiğinde çeker (kendi kulüp sayfası her ziyarette `POST /api/clubs/1546086/update` gönderir). Sunucu FCClub’dan veri okumadan önce bu isteği en fazla iki dakikada bir gönderir (`lib/fcclub-refresh.js`); aksi halde arşiv, FCClub sayfasının son ziyaret edildiği anda takılı kalır.
 Arka planda zamanlanmış veri toplama veya kalıcı maç arşivleme kurulmuş değildir.
 EA kulüp toplamları, oyuncular ve lig/playoff/dostluk maçları `/api/ea` üzerinden sayfa açıldığında ve açıkken beş dakikada bir yenilenir. Sunucu başarılı yanıtları iki dakika önbellekte tutar. Hata durumunda kayıtlı veri korunur ve durum ekranda belirtilir. EA’nın son maçları, kayıtlı maçlarla matchId üzerinden tekrarsız birleştirilir. Bu birleşim kalıcı veritabanı arşivi değildir. Teknik direktör raporları ve oyun planları editoryal içeriktir; otomatik yeniden yazılmaz. FCClub ayrı kapsamda gösterilir.
 

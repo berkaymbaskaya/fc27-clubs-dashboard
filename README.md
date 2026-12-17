@@ -45,6 +45,7 @@ Kulüp: Lavuks FK / 1546086. Aktif kadro altı kişiden oluşur; ElectKnightFght
 FCClub verisi sunucudan alınır; API anahtarı gerekmez. Yanıtlar beş dakika önbelleğe alınır.
 FCClub.gg, EA’dan yeni maçları yalnızca istendiğinde çeker (kendi kulüp sayfası her ziyarette `POST /api/clubs/1546086/update` gönderir). Sunucu FCClub’dan veri okumadan önce bu isteği en fazla iki dakikada bir gönderir (`lib/fcclub-refresh.js`); aksi halde arşiv, FCClub sayfasının son ziyaret edildiği anda takılı kalır.
 Arka planda zamanlanmış veri toplama veya kalıcı maç arşivleme kurulmuş değildir.
+EA, sitenin çalıştığı Workers ortamından (workerd) gelen istekleri reddeder ama aynı sunucudaki düz Node isteklerini kabul eder. Bu yüzden `/api/ea` önce sunucudaki `scripts/ea-proxy.mjs` aracına (127.0.0.1:8792, `lavuks-ea-proxy` servisi) sorar, sonra EA’ya doğrudan, en son FCClub.gg’ye düşer. Araç yalnızca localhost’u dinler ve yalnızca Lavuks FK’nın EA uç noktalarını iletir.
 EA kulüp toplamları, oyuncular ve lig/playoff/dostluk maçları `/api/ea` üzerinden sayfa açıldığında ve açıkken beş dakikada bir yenilenir. Sunucu başarılı yanıtları iki dakika önbellekte tutar. Hata durumunda kayıtlı veri korunur ve durum ekranda belirtilir. EA’nın son maçları, kayıtlı maçlarla matchId üzerinden tekrarsız birleştirilir. Bu birleşim kalıcı veritabanı arşivi değildir. Teknik direktör raporları ve oyun planları editoryal içeriktir; otomatik yeniden yazılmaz. FCClub ayrı kapsamda gösterilir.
 
 ## İstatistik kuralları
